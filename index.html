@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Разработка сувенирной продукции для РПЦ — 3D</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+ <script type="importmap">
+{
+  "imports": {
+    "three": "./three-shim.js",
+    "three-real": "https://cdn.jsdelivr.net/npm/three@0.183.0/build/three.module.min.js"
+  }
+}
+</script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer-module.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer-effects/dist/model-viewer-effects.min.js"></script>
+  <style>
+    :root {
+      --olive-dark: #263614;
+      --olive-main: #374c1f;
+      --cream-bg: #f5f5ee;
+      --cream-card: #eaeade;
+      --text-dark: #252b1e;
+      --text-muted: #5e6654;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: radial-gradient(circle at 50% 40%, #465e29 0%, #243312 100%);
+      color: #f5f5ee;
+      padding: 28px 24px 64px;
+      text-align: center;
+    }
+
+    .nav-pill {
+      max-width: 780px;
+      margin: 0 auto 56px;
+      background-color: #f5f5ee;
+      border-radius: 999px;
+      padding: 10px 24px;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+    .nav-pill a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .hero-meta {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+    }
+    .hero-subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 14px;
+      opacity: 0.88;
+    }
+    .btn-cream {
+      display: inline-block;
+      background-color: #f5f5ee;
+      color: var(--olive-dark);
+      padding: 12px 30px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .section-light {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 500;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0 0 12px;
+      color: var(--olive-dark);
+    }
+    .section-desc {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 40px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .viewer-card {
+      background-color: var(--cream-card);
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .viewer-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--olive-dark);
+    }
+    .viewer-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 380px;
+      background-color: #dcdcd0;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .pill-status {
+      align-self: flex-start;
+      margin-top: 14px;
+      background-color: #f5f5ee;
+      color: var(--olive-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .olive-block {
+      background-color: var(--olive-main);
+      color: #f5f5ee;
+      border-radius: 40px;
+      padding: 64px 24px;
+      margin: 12px auto;
+      max-width: 1120px;
+    }
+    .olive-block .section-title { color: #f5f5ee; }
+    .olive-block .section-desc { color: rgba(245, 245, 238, 0.8); }
+    .olive-inner { max-width: 960px; margin: 0 auto; }
+    .olive-block model-viewer { background-color: #2b3c17; height: 420px; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .controls-bar label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--cream-card);
+      border: 1px solid #d2d2c3;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    footer {
+      background-color: var(--olive-dark);
+      color: #f5f5ee;
+      text-align: center;
+      padding: 48px 20px;
+      margin-top: 40px;
+    }
+    footer p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="nav-pill">
+      <a href="#about">О проекте</a>
+      <a href="#block-autoplay">1. Autoplay</a>
+      <a href="#block-crossfade">2. CrossFade</a>
+      <a href="#block-effect1">3. Эффект Bloom</a>
+      <a href="#block-effect2">4. Конструктор эффектов</a>
+    </nav>
+
+    <div class="hero-meta">3D-визуализация • WebXR &amp; Model-Viewer</div>
+    <h1>Церковь-подсвечник</h1>
+    <p class="hero-subtitle">
+      Интерактивная презентация 3D-модели церкви, созданной и анимированной в Blender 3D.
+    </p>
+    <a href="#about" class="btn-cream">Смотреть проект</a>
+  </header>
+
+  <!-- Блоки 1 и 2 -->
+  <section class="section-light" id="about">
+    <h2 class="section-title">Анимация модели</h2>
+    <p class="section-desc">
+      Модель включает три последовательных состояния, объединенных в единую сцену glTF: разбор конструкции, покачивание и обратную сборку.
+    </p>
+
+    <div class="grid-2">
+      <!-- Блок 1 -->
+      <div class="viewer-card" id="block-autoplay">
+        <h3>1. Автозапуск (Autoplay)</h3>
+        <p>Автоматическое воспроизведение базовой анимации сразу после загрузки страницы с помощью атрибута <code>autoplay</code>.</p>
+        <model-viewer
+          src="anim3.glb"
+          autoplay
+          camera-controls
+          environment-image="neutral"
+          shadow-intensity="1">
+        </model-viewer>
+        <div class="pill-status">Режим: Автоматический старт</div>
+      </div>
+
+      <!-- Блок 2 -->
+      <div class="viewer-card" id="block-crossfade">
+        <h3>2. Плавный переход (CrossFade)</h3>
+        <p>Автоматическая циклическая смена всех трёх клипов (<code>A1 → A2 → A3</code>) со сглаживанием перехода между фазами.</p>
+        <model-viewer
+          id="crossfade-viewer"
+          src="anim3.glb"
+          autoplay
+          camera-controls
+          environment-image="neutral"
+          shadow-intensity="1"
+          animation-crossfade-duration="450">
+        </model-viewer>
+        <div class="pill-status" id="clip-status">Текущий клип: загрузка...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 3 -->
+  <section class="olive-block" id="block-effect1">
+    <div class="olive-inner">
+      <h2 class="section-title">3. Постобработка: Эффект свечения</h2>
+      <p class="section-desc">
+        Применение компонента <code>&lt;effect-composer&gt;</code> с эффектом оптического свечения (<code>Bloom</code>) и цветокоррекцией (<code>Color Grade</code>).
+      </p>
+      <model-viewer
+        src="anim3.glb"
+        autoplay
+        camera-controls
+        environment-image="neutral"
+        shadow-intensity="1">
+        <effect-composer render-mode="performance">
+          <bloom-effect strength="0.55" radius="0.6" threshold="0.75"></bloom-effect>
+          <color-grade-effect contrast="0.1" saturation="0.15"></color-grade-effect>
+        </effect-composer>
+      </model-viewer>
+    </div>
+  </section>
+
+  <!-- Блок 4 -->
+  <section class="section-light" id="block-effect2">
+    <h2 class="section-title">4. Комбинирование эффектов</h2>
+    <p class="section-desc">
+      Интерактивное управление слоями постобработки в реальном времени: включайте и отключайте контур, пикселизацию, глитч и цветокоррекцию.
+    </p>
+
+    <div class="viewer-card">
+      <model-viewer
+        id="effects-viewer"
+        src="anim3.glb"
+        autoplay
+        camera-controls
+        environment-image="neutral"
+        shadow-intensity="1">
+        <effect-composer render-mode="performance">
+          <outline-effect id="fx-outline" color="#263614" strength="3" blend-mode="default"></outline-effect>
+          <pixelate-effect id="fx-pixelate" granularity="6" blend-mode="skip"></pixelate-effect>
+          <glitch-effect id="fx-glitch" blend-mode="skip"></glitch-effect>
+          <color-grade-effect id="fx-color" contrast="0.15" saturation="0.2" blend-mode="default"></color-grade-effect>
+        </effect-composer>
+      </model-viewer>
+
+      <div class="controls-bar">
+        <label><input type="checkbox" id="chk-outline" checked> Контур (Outline)</label>
+        <label><input type="checkbox" id="chk-pixelate"> Пикселизация (Pixelate)</label>
+        <label><input type="checkbox" id="chk-glitch"> Глитч (Glitch)</label>
+        <label><input type="checkbox" id="chk-color" checked> Цветокоррекция (Color Grade)</label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Спасибо за внимание!</p>
+  </footer>
+
+  <script>
+const crossfadeViewer = document.querySelector('#crossfade-viewer');
+const clipStatus = document.querySelector('#clip-status');
+crossfadeViewer.addEventListener('load', () => {
+const clips = crossfadeViewer.availableAnimations;
+let idx = 0;
+if (clips.length > 0) {
+  crossfadeViewer.animationName = clips[0];
+  clipStatus.textContent = `Текущий клип: ${clips[0]} (всего клипов: ${clips.length})`;
+}
+if (clips.length > 1) {
+  setInterval(() => {
+    idx = (idx + 1) % clips.length;
+    crossfadeViewer.animationName = clips[idx];
+    clipStatus.textContent = `Текущий клип: ${clips[idx]} (всего клипов: ${clips.length})`;
+  }, 2500);
+}
+});
+const toggleEffect = (checkboxId, effectId) => {
+const checkbox = document.querySelector(checkboxId);
+const effect = document.querySelector(effectId);
+checkbox.addEventListener('change', () => {
+effect.setAttribute('blend-mode', checkbox.checked ? 'default' : 'skip');
+});
+};
+toggleEffect('#chk-outline', '#fx-outline');
+toggleEffect('#chk-pixelate', '#fx-pixelate');
+toggleEffect('#chk-glitch', '#fx-glitch');
+toggleEffect('#chk-color', '#fx-color');
+  </script>
+</body>
+</html>
